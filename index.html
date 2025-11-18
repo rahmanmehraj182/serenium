@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Serenium Development Ltd | Affordable Luxury</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+   <style>
+        /* --- 1. DESIGN SYSTEM (Black & Gold) --- */
+        :root {
+            --bg-dark: #050505;
+            --bg-card: #111111;
+            --bg-glass: rgba(20, 20, 20, 0.85);
+            
+            --text-main: #ffffff;
+            --text-muted: #a0a0a0;
+            
+            --gold: #D4AF37;
+            --gold-light: #F3E5AB;
+            --gold-dark: #997618;
+            
+            --gradient-gold: linear-gradient(135deg, #D4AF37 0%, #AA8A26 100%);
+            --gradient-dark: linear-gradient(to bottom, #0a0a0a, #1a1a1a);
+            
+            --border: rgba(212, 175, 55, 0.15);
+            --shadow-lux: 0 20px 50px -10px rgba(0, 0, 0, 0.5);
+            
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Manrope', sans-serif;
+            
+            --ease-lux: cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: var(--font-body);
+            color: var(--text-main);
+            background: var(--bg-dark);
+            overflow-x: hidden;
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4 { font-family: var(--font-heading); font-weight: 400; color: var(--text-main); }
+        img { max-width: 100%; display: block; }
+        a { text-decoration: none; transition: 0.3s ease; }
+        ul { list-style: none; }
+
+        /* Selection Color */
+        ::selection { background: var(--gold); color: #000; }
+
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        
+        /* Scroll Progress Bar */
+        #progress-bar {
+            position: fixed; top: 0; left: 0; height: 3px; background: var(--gold);
+            width: 0%; z-index: 2000; transition: width 0.1s;
+        }
+
+        /* Utility: Text Gradient */
+        .text-gold { color: var(--gold); }
+        .text-gradient {
+            background: linear-gradient(to right, #D4AF37, #F3E5AB, #D4AF37);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 4s linear infinite;
+        }
+        @keyframes shine { to { background-position: 200% center; } }
+
+        /* Utility: Section Label */
+        .section-label {
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 16px;
+            display: block;
+            opacity: 0.8;
+        }
+
+        /* Utility: Animations */
+        .reveal { opacity: 0; transform: translateY(40px); transition: all 1s var(--ease-lux); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* --- 2. HEADER & NAV --- */
+        header {
+            position: fixed; top: 0; width: 100%;
+            background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent);
+            z-index: 1000; padding: 25px 0; transition: all 0.4s ease;
+        }
+        header.scrolled {
+            background: rgba(5, 5, 5, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo {
+            font-size: 26px;
+            font-weight: 700;
+            font-family: var(--font-heading);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .nav-links { display: flex; gap: 40px; }
+        .nav-links a {
+            color: rgba(255,255,255,0.7);
+            font-size: 12px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: ''; position: absolute; left: 0; bottom: -5px; width: 0; height: 1px;
+            background: var(--gold); transition: width 0.3s;
+        }
+        .nav-links a:hover::after { width: 100%; }
+        .nav-links a:hover { color: var(--gold); }
+
+        .header-right { display: flex; gap: 20px; align-items: center; }
+        
+        .cta-gold {
+            padding: 12px 28px;
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            white-space: nowrap; /* Prevent text wrapping on small screens */
+        }
+        /* Glint Effect */
+        .cta-gold::before {
+            content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(120deg, transparent, rgba(212, 175, 55, 0.4), transparent);
+            transition: 0.5s;
+        }
+        .cta-gold:hover::before { left: 100%; }
+        .cta-gold:hover { background: var(--gold); color: #000; box-shadow: 0 0 15px rgba(212, 175, 55, 0.3); }
+
+        .hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; z-index: 1002; }
+        .hamburger span { width: 24px; height: 2px; background: #fff; transition: 0.3s; }
+
+        /* --- 3. MOBILE MENU (Moved OUT of Media Query to fix Desktop Bug) --- */
+        .mobile-menu {
+            position: fixed; top: 0; right: -100%; width: 100%; max-width: 400px; height: 100vh; 
+            background: #111; z-index: 1001; padding: 100px 40px; 
+            transition: 0.4s ease; border-left: 1px solid #333;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.8);
+        }
+        .mobile-menu.active { right: 0; }
+        
+        .mobile-links a { 
+            display: block; font-size: 24px; font-family: var(--font-heading); 
+            color: white; /* Fixes the blue link issue */
+            margin-bottom: 24px; border-bottom: 1px solid #222; padding-bottom: 10px; 
+            transition: 0.3s;
+        }
+        .mobile-links a:hover { color: var(--gold); border-color: var(--gold); padding-left: 10px; }
+        
+        .close-menu { 
+            position: absolute; top: 30px; right: 30px; 
+            font-size: 36px; cursor: pointer; color: var(--gold); line-height: 1;
+        }
+
+        /* --- 4. HERO SLIDER --- */
+        /* --- 4. HERO SLIDER (Architectural Shutters) --- */
+        .hero-slider { 
+            position: relative; height: 100vh; width: 100%; overflow: hidden; background: #000; 
+        }
+        
+        /* Slide Visibility & Zoom */
+        .slider-slide { 
+            position: absolute; inset: 0; opacity: 0; visibility: hidden; z-index: 1;
+        }
+        .slider-slide.active { opacity: 1; visibility: visible; z-index: 2; }
+        
+        .slider-image {
+            position: absolute; inset: 0; background-size: cover; background-position: center;
+            transform: scale(1.15); 
+            transition: transform 10s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .slider-slide.active .slider-image { transform: scale(1); }
+        
+        .slide-overlay { 
+            position: absolute; inset: 0; 
+            background: radial-gradient(circle at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.7) 100%);
+            z-index: 2; 
+        }
+        
+        /* Text Animations (Blur In) */
+        .slide-content {
+            position: relative; z-index: 3; height: 100%; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center; color: white; padding: 20px;
+        }
+        
+        .slide-content h1 {
+            font-size: clamp(42px, 6vw, 80px); margin-bottom: 20px; line-height: 1.1;
+            opacity: 0; filter: blur(15px); transform: scale(0.9);
+            transition: all 1.2s ease 0.5s; /* Wait for shutters to open */
+        }
+        .slide-content p {
+            font-size: clamp(16px, 2vw, 20px); max-width: 600px; margin-bottom: 40px; 
+            font-weight: 300; opacity: 0; transform: translateY(20px);
+            transition: all 1.2s ease 0.7s;
+            color: rgba(255,255,255,0.9);
+        }
+        .hero-btn-wrap { opacity: 0; transition: all 1s ease 0.9s; }
+
+        .slider-slide.active h1 { opacity: 1; filter: blur(0px); transform: scale(1); }
+        .slider-slide.active p { opacity: 1; transform: translateY(0); }
+        .slider-slide.active .hero-btn-wrap { opacity: 1; }
+
+        /* --- THE SHUTTER GRID --- */
+        .shutter-grid {
+            position: absolute; inset: 0; z-index: 100; pointer-events: none;
+            display: flex; /* Creates the columns */
+        }
+
+        .shutter-col {
+            flex: 1; /* 4 equal columns */
+            height: 100%;
+            background: rgba(10, 10, 10, 0.75); /* Transparent Black */
+            backdrop-filter: blur(15px); /* The Glass Effect */
+            -webkit-backdrop-filter: blur(15px);
+            border-right: 1px solid rgba(255,255,255,0.05); /* Subtle separator */
+            
+            transform: scaleY(0); /* Initially hidden */
+            transform-origin: bottom; /* Grows from bottom */
+        }
+
+        /* The Animation Sequence */
+        /* 1. Grow from bottom to full (cover) */
+        /* 2. Switch origin to top */
+        /* 3. Shrink from bottom to top (reveal) */
+        @keyframes shutterWipe {
+            0% { transform: scaleY(0); transform-origin: bottom; }
+            45% { transform: scaleY(1); transform-origin: bottom; }
+            55% { transform: scaleY(1); transform-origin: top; }
+            100% { transform: scaleY(0); transform-origin: top; }
+        }
+
+        /* Staggered Delays for the "Wave" effect */
+        .shutter-grid.animate .shutter-col { animation: shutterWipe 1.6s cubic-bezier(0.8, 0, 0.2, 1) forwards; }
+        
+        .shutter-grid.animate .shutter-col:nth-child(1) { animation-delay: 0s; }
+        .shutter-grid.animate .shutter-col:nth-child(2) { animation-delay: 0.1s; }
+        .shutter-grid.animate .shutter-col:nth-child(3) { animation-delay: 0.2s; }
+        .shutter-grid.animate .shutter-col:nth-child(4) { animation-delay: 0.3s; }
+        /* --- 5. SEARCH FILTER (Floating Glass) --- */
+        .search-section { position: relative; z-index: 20; margin-top: -70px; padding-bottom: 100px; }
+        .search-card {
+            background: rgba(15, 15, 15, 0.9);
+            backdrop-filter: blur(20px);
+            padding: 40px 50px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-top: 3px solid var(--gold);
+            border-radius: 2px;
+        }
+        
+        .search-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; align-items: end; }
+        
+        .input-group label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-bottom: 10px; display: block; }
+        
+        .input-group select {
+            width: 100%; padding: 15px 0; 
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            font-family: var(--font-body);
+            font-size: 16px;
+            color: white; 
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .input-group select option { background: #111; color: white; padding: 10px; }
+        .input-group select:focus { outline: none; border-bottom-color: var(--gold); }
+
+        .search-btn {
+            width: 100%; padding: 15px; background: var(--gradient-gold); color: #000; border: none;
+            font-weight: 700; text-transform: uppercase; font-size: 12px; letter-spacing: 1px; cursor: pointer;
+            transition: 0.3s; height: 52px;
+        }
+        .search-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2); }
+
+        /* --- 6. ABOUT SECTION --- */
+        .about-section { padding: 120px 0; position: relative; overflow: hidden; }
+        .about-curtain {
+            position: absolute; top: 0; left: 0; width: 0%; height: 100%;
+            background: linear-gradient(to right, #111, #0a0a0a);
+            z-index: -1; transition: width 1.5s var(--ease-lux);
+        }
+        .about-section.active .about-curtain { width: 100%; }
+
+        .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        
+        .about-img-wrap { position: relative; z-index: 2; }
+        .about-img-wrap img { 
+            width: 100%; box-shadow: 30px 30px 0px rgba(255,255,255,0.03); 
+            filter: grayscale(100%) contrast(1.1); transition: 0.8s;
+        }
+        .about-img-wrap:hover img { filter: grayscale(0%) contrast(1); transform: scale(1.02); }
+        
+        .exp-badge {
+            position: absolute; bottom: -30px; right: -30px; 
+            background: var(--bg-dark); border: 1px solid var(--gold);
+            color: var(--gold); padding: 30px; text-align: center; min-width: 140px;
+        }
+        .exp-badge .num { font-family: var(--font-heading); font-size: 42px; line-height: 1; display: block; margin-bottom: 5px; }
+        .exp-badge .txt { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: white; }
+
+        .about-content h2 { font-size: 42px; margin-bottom: 24px; line-height: 1.2; }
+        .about-content p.lead { font-size: 18px; color: var(--gold); margin-bottom: 24px; font-weight: 400; border-left: 2px solid var(--gold); padding-left: 20px; }
+        .about-content p { color: var(--text-muted); margin-bottom: 32px; }
+        
+        .stats-grid { display: flex; gap: 40px; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 30px; }
+        .stat h3 { font-size: 36px; color: white; margin-bottom: 4px; }
+        .stat span { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); }
+
+        .signature-block { margin-top: 20px; }
+        .signature-name { font-family: var(--font-heading); font-size: 20px; font-style: italic; margin-bottom: 5px; }
+        .signature-role { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); }
+
+        /* --- 7. SERVICES SECTION --- */
+        .services-section { padding: 120px 0; background: #0f0f0f; }
+        .services-header { text-align: center; max-width: 600px; margin: 0 auto 60px; }
+        .services-header h2 { font-size: 36px; margin-bottom: 16px; }
+        
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .service-card {
+            background: #0a0a0a; padding: 40px 30px; transition: 0.4s; 
+            border: 1px solid rgba(255,255,255,0.03); position: relative; overflow: hidden;
+        }
+        .service-card::after { 
+            content: ''; position: absolute; top: 0; left: 0; width: 0; height: 2px; 
+            background: var(--gold); transition: 0.4s; 
+        }
+        .service-card:hover { transform: translateY(-10px); background: #141414; }
+        .service-card:hover::after { width: 100%; }
+
+        .icon-box { 
+            font-size: 28px; color: var(--gold); margin-bottom: 20px; 
+            width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; background: rgba(212, 175, 55, 0.05);
+        }
+        .service-card h4 { font-size: 20px; margin-bottom: 15px; }
+        .service-card p { font-size: 15px; color: var(--text-muted); line-height: 1.7; }
+
+        /* --- 8. PROJECTS SECTION --- */
+        .projects-section { padding: 120px 0; background: var(--bg-dark); }
+        .section-header { text-align: center; margin-bottom: 80px; }
+        .section-header h2 { font-size: 48px; margin-top: 10px; }
+
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 30px; }
+        
+        .project-card {
+            position: relative; height: 550px; overflow: hidden; cursor: pointer;
+            border-bottom: 4px solid var(--gold);
+        }
+        .project-bg {
+            width: 100%; height: 100%; background-size: cover; background-position: center;
+            transition: transform 1s cubic-bezier(0.2, 1, 0.2, 1);
+            filter: grayscale(20%);
+        }
+        .project-card:hover .project-bg { transform: scale(1.1); filter: grayscale(0%); }
+        
+        .project-overlay {
+            position: absolute; inset: 0; 
+            background: linear-gradient(to top, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0.2) 50%, transparent 100%);
+            opacity: 0.8; transition: 0.3s;
+        }
+        .project-card:hover .project-overlay { opacity: 1; background: linear-gradient(to top, rgba(0,0,0,1) 0%, rgba(10,10,10,0.5) 60%, transparent 100%); }
+
+        .project-info {
+            position: absolute; bottom: 0; left: 0; width: 100%; padding: 40px 30px; color: white;
+            transform: translateY(20px); transition: 0.5s ease;
+        }
+        .project-card:hover .project-info { transform: translateY(0); }
+        
+        .p-cat { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 3px; margin-bottom: 10px; color: var(--gold); }
+        .p-title { font-size: 26px; margin-bottom: 15px; font-family: var(--font-heading); }
+        .p-desc {
+            font-size: 14px; line-height: 1.6; margin-bottom: 20px; opacity: 0; height: 0; overflow: hidden; transition: 0.5s; color: #ccc;
+        }
+        .project-card:hover .p-desc { opacity: 1; height: auto; margin-bottom: 25px; }
+        
+        .p-link {
+            display: inline-block; font-size: 11px; text-transform: uppercase; font-weight: 700; color: white; letter-spacing: 1px;
+            border-bottom: 1px solid rgba(255,255,255,0.3); padding-bottom: 5px; transition: 0.3s;
+        }
+        .p-link:hover { color: var(--gold); border-color: var(--gold); }
+
+        /* --- 9. TESTIMONIALS --- */
+        .testimonials-section { padding: 100px 0; background: #0f0f0f; text-align: center; border-top: 1px solid #1a1a1a; }
+        .testimonial-container { max-width: 800px; margin: 0 auto; position: relative; min-height: 280px; }
+        
+        .testimonial-item {
+            position: absolute; top: 0; left: 0; width: 100%; opacity: 0; pointer-events: none;
+            transition: opacity 0.8s ease, transform 0.8s ease; transform: translateY(20px);
+        }
+        .testimonial-item.active { opacity: 1; pointer-events: all; transform: translateY(0); }
+        
+        .quote-icon { font-size: 50px; color: var(--gold); margin-bottom: 20px; font-family: serif; opacity: 0.5; }
+        .quote-text { font-size: 24px; font-family: var(--font-heading); color: white; margin-bottom: 30px; line-height: 1.5; font-style: italic; }
+        .client-info h5 { font-size: 14px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 4px; color: var(--gold); }
+        .client-info span { font-size: 12px; color: #666; }
+
+        .test-nav { margin-top: 50px; display: flex; justify-content: center; gap: 15px; }
+        .dot { width: 8px; height: 8px; border-radius: 50%; background: #333; cursor: pointer; transition: 0.3s; }
+        .dot.active { background: var(--gold); transform: scale(1.5); }
+
+        /* --- 10. CONTACT SECTION --- */
+        .contact-section { padding: 100px 0; background: var(--bg-dark); }
+        .contact-wrapper { display: grid; grid-template-columns: 1fr 1.5fr; gap: 0; border: 1px solid rgba(255,255,255,0.05); }
+        
+        .contact-info { 
+            background: #111; 
+            color: white; 
+            padding: 60px 50px; 
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-right: 1px solid rgba(255,255,255,0.05);
+        }
+        .contact-info h3 { color: white; font-size: 32px; margin-bottom: 30px; }
+        .contact-info p { color: #888; margin-bottom: 40px; font-size: 15px; line-height: 1.6; }
+        
+        .contact-detail { margin-bottom: 30px; display: flex; align-items: flex-start; gap: 20px; }
+        .contact-detail i { font-style: normal; font-size: 20px; color: var(--gold); opacity: 0.8; margin-top: 2px; }
+        .contact-detail div { font-size: 14px; line-height: 1.5; color: #ccc; }
+        .contact-detail strong { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-bottom: 5px; }
+
+        .map-wrap { position: relative; width: 100%; height: 100%; min-height: 500px; }
+        .map-wrap iframe { 
+            width: 100%; height: 100%; border: 0; 
+            filter: grayscale(100%) invert(92%) contrast(83%) brightness(0.8);
+            transition: filter 0.5s;
+        }
+        .map-wrap:hover iframe { filter: grayscale(80%) invert(92%) contrast(90%) brightness(0.9); }
+
+        /* --- 11. FOOTER --- */
+        footer { 
+            position: relative;
+            background-color: #000;
+            color: white; 
+            padding: 100px 0 40px; 
+            margin-top: 0;
+            border-top: 3px solid var(--gold);
+        }
+
+        .footer-top { 
+            display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 60px; padding-bottom: 80px; 
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .footer-brand h3 { 
+            font-family: var(--font-heading); font-size: 32px; margin-bottom: 20px; 
+            color: var(--gold); letter-spacing: 1px;
+        }
+        .footer-brand p { color: #888; font-size: 13px; line-height: 1.8; max-width: 300px; }
+        
+        .footer-col h4 { 
+            font-size: 11px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 30px; 
+            color: white; font-weight: 700;
+        }
+        .footer-col a { 
+            display: block; color: #888; font-size: 13px; margin-bottom: 16px; transition: 0.3s; 
+        }
+        .footer-col a:hover { color: var(--gold); padding-left: 5px; }
+        
+        .footer-bottom { 
+            padding-top: 40px; display: flex; justify-content: space-between; align-items: center;
+            color: #444; font-size: 11px; letter-spacing: 1px; text-transform: uppercase;
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed; inset: 0; background: #000; z-index: 9999;
+            display: flex; justify-content: center; align-items: center;
+            transition: opacity 0.8s ease;
+        }
+        .loader-text {
+            font-family: var(--font-heading); font-size: 30px; color: var(--gold);
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 1024px) {
+            .about-grid, .contact-wrapper { grid-template-columns: 1fr; gap: 50px; }
+            .contact-wrapper { gap: 0; }
+            .map-wrap { min-height: 350px; }
+            .exp-badge { right: 20px; }
+            .search-section { margin-top: 0; padding-top: 40px; background: #111; }
+            .footer-top { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+            .slide-content h1 { font-size: 36px; }
+            .footer-top { grid-template-columns: 1fr; }
+            .footer-bottom { flex-direction: column; gap: 15px; text-align: center; }
+            /* Note: Mobile Menu styles are now GLOBAL, not stuck inside here */
+        }
+    </style>
+</head>
+<body>
+
+    <div id="preloader">
+        <span class="loader-text">SERENIUM</span>
+    </div>
+
+    <div id="progress-bar"></div>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <span class="close-menu" onclick="toggleMenu()">×</span>
+        <div class="mobile-links">
+            <a href="#home" onclick="toggleMenu()">Home</a>
+            <a href="#about" onclick="toggleMenu()">About</a>
+            <a href="#services" onclick="toggleMenu()">Expertise</a>
+            <a href="#projects" onclick="toggleMenu()">Projects</a>
+            <a href="#contact" onclick="toggleMenu()">Contact</a>
+        </div>
+    </div>
+
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#" class="logo text-gradient">SERENIUM</a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">Profile</a></li>
+                    <li><a href="#services">Expertise</a></li>
+                    <li><a href="#projects">Collection</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="header-right">
+                    <a href="tel:+8801700000000" class="cta-gold">Inquire Now</a>
+                    <div class="hamburger" onclick="toggleMenu()">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+   <section class="hero-slider" id="home">
+        <div class="slider-slide active">
+            <div class="slider-image" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1920&h=1080&fit=crop');"></div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <span class="section-label" style="color: var(--gold);">Est. 2025</span>
+                <h1>Shaping Exceptional<br>Living Environments</h1>
+                <p>Affordable housing with aspirational branding. Building communities based on integrity.</p>
+                <div class="hero-btn-wrap"><a href="#projects" class="cta-gold">View Projects</a></div>
+            </div>
+        </div>
+
+        <div class="slider-slide">
+            <div class="slider-image" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1920&h=1080&fit=crop');"></div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <span class="section-label" style="color: var(--gold);">Vision</span>
+                <h1>A Legacy of Trust</h1>
+                <p>We design and develop projects that inspire trust, enhance lifestyle, and deliver long-term value.</p>
+                <div class="hero-btn-wrap"><a href="#about" class="cta-gold">Our Story</a></div>
+            </div>
+        </div>
+
+        <div class="slider-slide">
+            <div class="slider-image" style="background-image: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=1920&h=1080&fit=crop');"></div>
+            <div class="slide-overlay"></div>
+            <div class="slide-content">
+                <span class="section-label" style="color: var(--gold);">Lifestyle</span>
+                <h1>Modern Elegance</h1>
+                <p>Experience the perfect blend of nature and architecture in our signature garden residences.</p>
+                <div class="hero-btn-wrap"><a href="#contact" class="cta-gold">Inquire Now</a></div>
+            </div>
+        </div>
+
+        <div class="shutter-grid">
+            <div class="shutter-col"></div>
+            <div class="shutter-col"></div>
+            <div class="shutter-col"></div>
+            <div class="shutter-col"></div>
+        </div>
+    </section>
+
+    <div class="search-section">
+        <div class="container">
+            <div class="search-card reveal">
+                <form class="search-form" onsubmit="event.preventDefault();">
+                    <div class="input-group">
+                        <label>Location</label>
+                        <select><option>All Locations</option><option>Bashundhara R/A</option><option>Gulshan</option><option>Banani</option><option>Dhanmondi</option></select>
+                    </div>
+                    <div class="input-group">
+                        <label>Property Type</label>
+                        <select><option>Residential</option><option>Commercial</option><option>Land Share</option></select>
+                    </div>
+                    <div class="input-group">
+                        <label>Budget Range</label>
+                        <select><option>Any Budget</option><option>1 Cr - 3 Cr</option><option>3 Cr - 6 Cr</option><option>Luxury (6 Cr+)</option></select>
+                    </div>
+                    <button type="submit" class="search-btn">Search Properties</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <section class="about-section" id="about">
+        <div class="about-curtain"></div> <div class="container">
+            <div class="about-grid">
+                <div class="about-img-wrap reveal">
+                    <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80" alt="Serenium Architecture">
+                    <div class="exp-badge">
+                        <span class="num">15+</span>
+                        <span class="txt">Years of<br>Excellence</span>
+                    </div>
+                </div>
+                <div class="about-content reveal">
+                    <span class="section-label">Company Overview</span>
+                    <h2>Building communities, not just structures.</h2>
+                    <p class="lead">Serenium Development Ltd is a modern real estate development company committed to shaping exceptional living and commercial environments.</p>
+                    <p>Built on integrity, innovation, and sustainable construction practices, we design and develop projects that inspire trust, enhance lifestyle, and deliver long-term value. We believe that real estate is more than buildings — it is about communities, aspirations, and well-being.</p>
+                    
+                    <div class="signature-block">
+                        <p class="signature-name">Tasadduq Noor</p>
+                        <span class="signature-role">Chairman</span>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat"><h3>40+</h3><span>Projects</span></div>
+                        <div class="stat"><h3>25+</h3><span>Ongoing</span></div>
+                        <div class="stat"><h3>850+</h3><span>Happy Families</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="services-section" id="services">
+        <div class="container">
+            <div class="services-header reveal">
+                <span class="section-label">Our Expertise</span>
+                <h2>Why Choose Serenium</h2>
+                <p style="color: #888;">We blend creativity with technological excellence and unwavering dedication.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card reveal">
+                    <div class="icon-box">✦</div>
+                    <h4>Residential Development</h4>
+                    <p>Creating modern apartments that blend innovative design concepts with superior construction quality.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="icon-box">⬡</div>
+                    <h4>Commercial Projects</h4>
+                    <p>Strategic commercial building development designed for business growth and modern functionality.</p>
+                </div>
+                <div class="service-card reveal">
+                    <div class="icon-box">∞</div>
+                    <h4>Land Development</h4>
+                    <p>Expert land development and urban planning ensuring maximizing value and sustainability.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="projects-section" id="projects">
+        <div class="container">
+            <div class="section-header reveal">
+                <span class="section-label">Featured Collection</span>
+                <h2>Bespoke Enclaves</h2>
+            </div>
+            <div class="projects-grid">
+                <div class="project-card reveal">
+                    <div class="project-bg" style="background-image: url('https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=800&h=1000&fit=crop');"></div>
+                    <div class="project-overlay"></div>
+                    <div class="project-info">
+                        <span class="p-cat">Uttara</span>
+                        <h3 class="p-title">Verona Residences</h3>
+                        <div class="p-desc">A modern masterpiece where luxury meets comfort. Experience elevated living with world-class amenities.</div>
+                        <a href="#" class="p-link">View Details</a>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-bg" style="background-image: url('https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&h=1000&fit=crop');"></div>
+                    <div class="project-overlay"></div>
+                    <div class="project-info">
+                        <span class="p-cat">Bashundhara R/A</span>
+                        <h3 class="p-title">Desdemona Heights</h3>
+                        <div class="p-desc">A lively structure full of exclusivity. An edifice that encourages you to live your life in the moment.</div>
+                        <a href="#" class="p-link">View Details</a>
+                    </div>
+                </div>
+
+                <div class="project-card reveal">
+                    <div class="project-bg" style="background-image: url('https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=800&h=1000&fit=crop');"></div>
+                    <div class="project-overlay"></div>
+                    <div class="project-info">
+                        <span class="p-cat">Gulshan</span>
+                        <h3 class="p-title">Iris Gardens</h3>
+                        <div class="p-desc">Homes where modern design meets everyday living, offering spaces that are bright and efficient.</div>
+                        <a href="#" class="p-link">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials-section">
+        <div class="container reveal">
+            <span class="section-label">Testimonials</span>
+            <h2 style="margin-bottom: 50px; color: white;">Words of Trust</h2>
+            
+            <div class="testimonial-container">
+                <div class="testimonial-item active">
+                    <div class="quote-icon">“</div>
+                    <p class="quote-text">Serenium Development Ltd made our dream home a reality. The team was attentive, transparent, and delivered beyond our expectations. Every detail was handled with care.</p>
+                    <div class="client-info">
+                        <h5>Sarah Rahman</h5>
+                        <span>Homeowner, Dhaka</span>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <div class="quote-icon">“</div>
+                    <p class="quote-text">From the first meeting to the final handover, the process was smooth and professional. The design and build quality truly set a new standard in the market.</p>
+                    <div class="client-info">
+                        <h5>Imran Chowdhury</h5>
+                        <span>Investor</span>
+                    </div>
+                </div>
+                <div class="testimonial-item">
+                    <div class="quote-icon">“</div>
+                    <p class="quote-text">I appreciated the constant communication and updates. They value their clients and it shows in every interaction. Highly recommended!</p>
+                    <div class="client-info">
+                        <h5>Nadia Islam</h5>
+                        <span>Landowner Partner</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="test-nav">
+                <div class="dot active" onclick="setTestimonial(0)"></div>
+                <div class="dot" onclick="setTestimonial(1)"></div>
+                <div class="dot" onclick="setTestimonial(2)"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section reveal" id="contact">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <span class="section-label">Contact Us</span>
+                    <h3>Get in Touch</h3>
+                    <p>Ready to find your dream home? Visit our corporate office or contact us directly for a consultation.</p>
+                    
+                    <div class="contact-detail">
+                        <i>📍</i>
+                        <div>
+                            <strong>Dhaka Office</strong>
+                            Plot B/115 Road No. 7, Mohakhali DOHS, Dhaka-1208
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i>📍</i>
+                        <div>
+                            <strong>Registered Office</strong>
+                            JK Tower, 83 Lower Jashore Road, Khulna 9100
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <i>✉️</i>
+                        <div>
+                            <strong>Email</strong>
+                            info@sereniumdevelopment.com
+                        </div>
+                    </div>
+                </div>
+
+                <div class="map-wrap">
+<iframe 
+    src="https://maps.google.com/maps?q=Plot%20B/115%20Road%20No.%207%2C%20Mohakhali%20DOHS%2C%20Dhaka-1208&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+    allowfullscreen="" 
+    loading="lazy">
+</iframe>                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <h3>SERENIUM</h3>
+                    <p>Affordable housing with aspirational branding. Shaping the nation's urban landscape with sustainability and trust.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Collection</h4>
+                    <a href="#">Residential</a>
+                    <a href="#">Commercial</a>
+                    <a href="#">Upcoming</a>
+                    <a href="#">Handover Ready</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <a href="#about">Our Story</a>
+                    <a href="#">Board of Directors</a>
+                    <a href="#">Career</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Disclaimer</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2025 Serenium Development Ltd.</span>
+                <span>Dhaka, Bangladesh</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // --- 1. PRELOADER ---
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                setTimeout(() => {
+                    preloader.style.display = 'none';
+                }, 800);
+            }, 1000);
+        });
+
+        // --- 2. SCROLL PROGRESS BAR ---
+        window.onscroll = function() {
+            let winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            let scrolled = (winScroll / height) * 100;
+            document.getElementById("progress-bar").style.width = scrolled + "%";
+            
+            // Header Scroll
+            const header = document.getElementById('header');
+            if (winScroll > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        };
+
+        // --- 3. SLIDER LOGIC (Wipe) ---
+        // --- 3. SLIDER LOGIC (Architectural Shutters) ---
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.slider-slide');
+        const shutterGrid = document.querySelector('.shutter-grid');
+        const INTERVAL_TIME = 6000;
+        let isTransitioning = false;
+
+        function changeSlide(index) {
+            if (isTransitioning) return;
+            isTransitioning = true;
+            
+            // 1. Trigger the Shutter Animation
+            shutterGrid.classList.add('animate');
+
+            // 2. Wait for shutters to cover the screen (approx 800ms)
+            // This matches the 45% mark of the 1.6s animation + delay
+            setTimeout(() => {
+                slides.forEach(s => s.classList.remove('active'));
+                slides[index].classList.add('active');
+                currentSlide = index;
+            }, 800); 
+
+            // 3. Cleanup after animation ends
+            setTimeout(() => {
+                shutterGrid.classList.remove('animate');
+                isTransitioning = false;
+            }, 2000); // 1.6s duration + 0.3s delay = ~1.9s
+        }
+
+        function nextSlide() {
+            let next = (currentSlide + 1) % slides.length;
+            changeSlide(next);
+        }
+
+        setInterval(nextSlide, INTERVAL_TIME);
+
+        // --- 4. TESTIMONIALS ---
+        const testimonials = document.querySelectorAll('.testimonial-item');
+        const dots = document.querySelectorAll('.dot');
+        
+        function setTestimonial(index) {
+            testimonials.forEach(t => t.classList.remove('active'));
+            dots.forEach(d => d.classList.remove('active'));
+            
+            testimonials[index].classList.add('active');
+            dots[index].classList.add('active');
+        }
+
+        // --- 5. REVEAL ON SCROLL ---
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    // Trigger Curtain
+                    if(entry.target.closest('.about-section')) {
+                        document.querySelector('.about-section').classList.add('active');
+                    }
+                }
+            });
+        }, { threshold: 0.15 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // --- 6. MOBILE MENU ---
+        function toggleMenu() {
+            document.getElementById('mobileMenu').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
